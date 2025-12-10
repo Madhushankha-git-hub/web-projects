@@ -1,0 +1,89 @@
+<style>
+  /* NOTE: I only tested this on Google Chrome.*/
+
+
+.container{
+  width: 600px;
+  background: black;
+  overflow: hidden;
+  position: absolute;
+  padding: 0;
+  margin: 20px;
+}
+
+.container h1:nth-child(1) {
+  color: white;
+  font-family: 'Fira Code', monospace;
+  font-size: 20px;
+  margin: 0;
+  padding-left: 9px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 100%;
+  animation: type 1s forwards;
+  position: absolute;
+}
+
+.container h1:nth-child(2) {
+  opacity: 0;
+  font-family: "Work Sans", sans-serif;
+  margin: 0;
+  background: linear-gradient(to right, #f8b195, #f67280, #c06c84);
+  text-align: left;
+  font-size: 150px; 
+  width: 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+  animation: shring-animation 1s forwards;
+}
+
+@keyframes shring-animation {
+  0% {
+    background-position: 0 0;
+    opacity: 0;
+    margin-left: 600px;
+  }
+  1% {
+    background-position: 0 0;
+    opacity: 1;
+  }
+  50% {
+    background-position: 150px 0;
+    opacity: 1;
+  }
+  100% {
+    background-position: 600px 0;
+    opacity: 1;
+    text-align: left;
+    margin-left: 0px;
+    padding: 0;
+  }
+}
+
+@keyframes type {
+  0% {
+    margin-left: -500px;
+  }
+  100%{
+    border-right: none;
+    margin: 0;
+  }
+}
+/*
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+*/
+</style>
+
+<center>
+  
+<div class = "container">
+  <h1>BUILD SMARTER - GROW FASTER</h1>
+  <h1>FLETXA</h1>
+</div>
+</center>

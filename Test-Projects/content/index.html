@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fletxa | Build Smarter. Grow Faster.</title>
+    <meta name="description" content="We build custom web applications and high-performance e-commerce websites to automate small business operations and accelerate growth.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel-stylesheet>
+    
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --color-primary: #009933; /* Vibrant Green */
+            --color-secondary: #003366; /* Deep Corporate Blue */
+            --color-text-dark: #1f2937; /* Dark Gray */
+            --color-text-light: #f9fafb; /* Off-White */
+            --color-background-soft: #f9fafb;
+            --color-border: #e5e7eb;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==================================== */
+        /* 1. Global Setup and Base Styling     */
+        /* ==================================== */
+        body {
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6;
+            color: var(--color-text-dark); 
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-soft); 
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px; 
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-secondary);
+            margin-top: 0;
+            font-weight: 700;
+            letter-spacing: -0.025em; 
+        }
+
+        h1 { font-size: 4.5em; font-weight: 900; line-height: 1.1; }
+        h2 { font-size: 3em; margin-bottom: 20px; }
+        h3 { font-size: 2em; font-weight: 600; }
+
+        .bg-dark {
+            background-color: var(--color-secondary); 
+            color: var(--color-text-light);
+            padding: 120px 0;
+        }
+
+        .bg-light {
+            background-color: #ffffff;
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ==================================== */
+        /* 2. Hero Section Styling              */
+        /* ==================================== */
+        .hero-section {
+            padding: 180px 0 160px; 
+            background: radial-gradient(circle at 10% 20%, #e6f7ff 0%, #ffffff 100%);
+            text-align: center;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: var(--color-primary); 
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .sub-headline {
+            font-size: 1.4em;
+            max-width: 900px;
+            margin: 30px auto 60px auto;
+            font-weight: 300; 
+            color: #4b5563;
+        }
+
+        /* ==================================== */
+        /* 3. Grid Layouts and Cards            */
+        /* ==================================== */
+        .solution-grid, .service-grid, .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .solution-card, .service-block, .step {
+            flex: 1;
+            text-align: left;
+            padding: 40px;
+            border-radius: 12px; 
+            border: 1px solid var(--color-border);
+            background-color: #ffffff;
+            box-shadow: var(--shadow-md); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            overflow: hidden;
+            position: relative; 
+        }
+        
+        .solution-card::before, .service-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: var(--color-primary);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.4s ease;
+        }
+        
+        .solution-card:hover, .service-block:hover {
+            /*transform: translateY(-100px);*/
+            /*box-shadow: var(--shadow-lg); */
+        }
+        .solution-card:hover::before, .service-block:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Process Section Specifics */
+        .process-section h2 {
+             margin-bottom: 50px;
+        }
+        .step {
+             text-align: center; 
+        }
+        .step h3 {
+            margin-top: 20px;
+            font-size: 1.5em;
+        }
+        .step-number {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        .step p {
+            font-weight: 300;
+        }
+
+        /* ==================================== */
+        /* 4. Button Styling (CTAs)             */
+        /* ==================================== */
+        .button {
+            display: inline-block;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            margin: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .primary-cta {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            border: 2px solid var(--color-primary);
+        }
+
+        .secondary-cta {
+            background-color: transparent;
+            color: var(--color-secondary);
+            border: 2px solid var(--color-secondary);
+        }
+
+        .primary-cta:hover { 
+            background-color: #007a29; 
+            border-color: #007a29;
+            box-shadow: 0 8px 20px rgba(0, 153, 51, 0.4); 
+            transform: translateY(-2px);
+        }
+        .secondary-cta:hover { 
+            background-color: var(--color-secondary); 
+            color: #ffffff; 
+            box-shadow: 0 8px 20px rgba(0, 51, 102, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .large {
+            padding: 22px 50px;
+            font-size: 1.3em;
+            margin-top: 30px;
+        }
+        
+        /* ==================================== */
+        /* 5. ANIMATION DEFINITIONS (On Scroll) */
+        /* ==================================== */
+
+        /* --- Base Setup --- */
+        [data-animation] {
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* --- Default State for Elements in Viewport --- */
+        .animated {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        /* --- Specific Scroll Animations --- */
+        [data-animation="fade-in-up"] { transform: translateY(40px); }
+        .animated[data-animation="fade-in-up"] { transform: translateY(0); }
+        
+        [data-animation="slide-in-left"] { transform: translateX(-80px); }
+        .animated[data-animation="slide-in-left"] { transform: translateX(0); }
+
+        [data-animation="pop-in"] { transform: scale(0.8); opacity: 0; }
+        .animated[data-animation="pop-in"] { transform: scale(1); opacity: 1; }
+
+        [data-animation="fade-rotate"] { transform: translateY(30px) rotateX(15deg); }
+        .animated[data-animation="fade-rotate"] { transform: translateY(0) rotateX(0deg); }
+
+        [data-animation="fade-in"] { transform: none; }
+
+
+        /* ==================================== */
+        /* 6. NEW: BACKGROUND PULSE ANIMATION   */
+        /* ==================================== */
+
+        /* Define the Keyframes for the color change */
+        @keyframes pulse-bg {
+            0% { background-color: var(--color-secondary); } /* Deep Blue */
+            50% { background-color: #335c8b; } /* Slightly Lighter Blue */
+            100% { background-color: var(--color-secondary); } /* Deep Blue */
+        }
+        
+        /* Apply the animation class to the specific section */
+        .pulse-active {
+            animation: pulse-bg 10s ease-in-out infinite; /* 10s duration, loops infinitely */
+            transition: background-color 0.5s ease; /* Smooth transition when changing manually */
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <section class="hero-section" data-animation="fade-in">
+            <div class="container">
+                <p class="tagline" data-animation="fade-in-up" data-delay="0.1s">Build Smarter. Grow Faster.</p>
+                <h1 data-animation="slide-in-left" data-delay="0.2s">Custom Digital Solutions That Automate Profit.</h1>
+                <p class="sub-headline" data-animation="fade-in" data-delay="0.4s">We engineer bespoke **web applications** and high-performance **e-commerce websites** to streamline small business operations and accelerate market growth.</p>
+                <div class="hero-actions">
+                    <a href="contact.html" class="button primary-cta large" data-animation="pop-in" data-delay="0.6s">🚀 Start Your Project Discovery Call</a>
+                    <a href="portfolio.html" class="button secondary-cta large" data-animation="pop-in" data-delay="0.8s">View Case Studies</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="pain-solution-section">
+            <div class="container" data-animation="fade-in-up">
+                <h2>The Fletxa Advantage</h2>
+                <div class="solution-grid">
+                    <div class="solution-card" data-animation="fade-rotate" data-delay="0.2s">
+                        <h3>Bespoke Automation</h3>
+                        <p>We eliminate manual spreadsheets and repeated tasks by building simple, custom web applications tailored to your exact workflow.</p>
+                    </div>
+                    <div class="solution-card" data-animation="fade-rotate" data-delay="0.4s">
+                        <h3>Perfect Fit, Zero Bloat</h3>
+                        <p>Stop paying for features you don't use. Our systems perfectly fit your unique business model, ensuring you only invest in tools that deliver measurable results.</p>
+                    </div>
+                    <div class="solution-card" data-animation="fade-rotate" data-delay="0.6s">
+                        <h3>Conversion Science</h3>
+                        <p>We build or upgrade your online store with lightning-fast load times, modern design, and optimized funnels proven to boost sales and customer trust.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-snapshot-section bg-light">
+            <div class="container" data-animation="fade-in">
+                <h2>Our High-Value Services</h2>
+                <div class="service-grid">
+                    <div class="service-block" data-animation="fade-rotate" data-delay="0.3s">
+                        <h3>Custom Web Applications</h3>
+                        <p>Built to automate your specific business logic. Examples include: Inventory Management and customized CRMs.</p>
+                        <a href="services.html#apps" class="button secondary-cta">Discover App Solutions &rarr;</a>
+                    </div>
+                    <div class="service-block" data-animation="fade-rotate" data-delay="0.6s">
+                        <h3>Professional Website Development</h3>
+                        <p>Modern, secure, and responsive websites for a strong online presence. Focus on e-commerce setup and brochure sites.</p>
+                        <a href="services.html#websites" class="button secondary-cta">View Website Services &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <div class="container">
+                <h2 class="text-center" data-animation="fade-in-up">A Predictable Process for Peace of Mind</h2>
+                <div class="process-steps">
+                    <div class="step" data-animation="slide-in-up" data-delay="0.2s">
+                        <span class="step-number">1</span>
+                        <h3>🔍 Discovery & Strategy</h3>
+                        <p>We analyze your current workflow and define the exact features needed to meet your business goals and ensure maximum ROI.</p>
+                    </div>
+                    <div class="step" data-animation="slide-in-up" data-delay="0.4s">
+                        <span class="step-number">2</span>
+                        <h3>🏗️ Agile Development</h3>
+                        <p>We rapidly develop and rigorously test your solution, providing continuous feedback and transparent progress updates.</p>
+                    </div>
+                    <div class="step" data-animation="slide-in-up" data-delay="0.6s">
+                        <span class="step-number">3</span>
+                        <h3>📈 Launch & Support</h3>
+                        <p>We handle final deployment, provide comprehensive training, and offer a dedicated support retainer for long-term optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="final-cta" class="final-cta-section bg-dark text-center" data-animation="fade-in">
+            <div class="container">
+                <h2>Ready to stop struggling with generic software?</h2>
+                <p>We specialize in the digital assets that help small businesses and e-commerce stores truly thrive. Let's discuss your biggest bottleneck.</p>
+                <a href="contact.html" class="button primary-cta large" data-animation="pop-in">Schedule Your Free Strategy Session</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- 1. SCROLL ANIMATIONS (Existing Functionality) ---
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const delay = target.getAttribute('data-delay') || '0s';
+                    
+                    target.style.transitionDelay = delay;
+                    target.classList.add('animated');
+                    observer.unobserve(target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-animation]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- 2. NEW: PULSE EFFECT (Background Color Change) ---
+        
+        const ctaSection = document.getElementById('final-cta');
+        
+        // Function to toggle the animation class
+        function togglePulse() {
+             // We add the class, and the CSS keyframes handle the 10-second pulse.
+             // If we wanted to change the color *manually* every 10 seconds, we would
+             // toggle between two classes here. For a smooth pulse, CSS keyframes are better.
+             
+             // Start the animation immediately when the script runs
+             ctaSection.classList.add('pulse-active');
+
+             // If you wanted to start/stop the animation every 10 seconds:
+             /*
+             setInterval(() => {
+                 ctaSection.classList.toggle('pulse-active');
+             }, 10000); // Toggle class every 10 seconds (10000 ms)
+             */
+        }
+
+        // We run the pulse function once the page is loaded.
+        window.addEventListener('load', togglePulse);
+
+    </script>
+
+</body>
+</html>

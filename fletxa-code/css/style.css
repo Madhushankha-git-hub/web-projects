@@ -1,0 +1,212 @@
+/*=================================================*/
+/* There is only header and footer sections styles */
+/*=================================================*/
+
+/*==================*/
+/* variable Section */ 
+/*==================*/
+:root{
+    /*colors*/
+    --theme-color : 22, 22, 233;
+    --headline : gray;
+    --title : blue;
+    --primary-bg-color : #dbded5;
+    --container-bg-color : rgb(0,0,0,0.8);
+    --hero-section : blue;
+    --footer-bg : #091a2b; 
+}
+
+/*===============*/
+/* Start Styling */
+/*===============*/
+
+*{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+body.body{
+    background-color: var(--primary-bg-color);
+    overflow: hidden;
+}
+html{
+    scroll-behavior: smooth;
+    font-size: 17px;
+}
+.lazy{
+    opacity: 0;
+    transition: opacity 1s ease-out;
+}
+/*========*/
+/* Header */
+/*========*/
+header .container{
+    width: 100%;
+    height: 100px;
+    background-color: var(--container-bg-color);
+    display : flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    position: fixed;
+    z-index: 5;
+}
+header .logo{
+    width: 250px;
+    height: 50px;
+    background-color: transparent;
+    color: white;
+    align-items: center;
+    overflow: hidden;
+    margin: 0px 0px 0px 20px;
+    
+}
+
+header .main-nav{
+    display: flex;
+    align-items: center;
+    background-color: none;
+    width: auto;
+    height: auto;
+}
+header ul li{
+    display: inline; 
+}
+header .btn-0{
+    text-decoration: none;
+    color: aliceblue;
+    font-family: "Audiowide", sans-serif;
+    font-size: 1.5rem;
+    margin: 0 10px;
+}
+
+header .btn-0:hover{
+    border-bottom: 1px solid red;
+    transition: ease 0.8;
+}
+header .btn-1{
+    background: linear-gradient(rgb(46, 78, 59),rgb(28, 56, 43),rgb(22, 58, 43));
+    text-decoration: none;
+    font-family: "Audiowide", sans-serif;
+    width: auto;
+    height: auto;
+    margin: 0 20px;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    color: rgb(236, 236, 233);
+    padding: 0 10px;
+    border: 1px solid transparent;
+    
+}
+header .btn-1:hover{
+    border: 1px solid red;
+    
+}
+header .seperator{
+    font-family: "Audiowide", sans-serif;
+    font-size: 1.0rem;
+    color: rgb(238, 243, 241);
+}
+header .act{
+    color: rgb(207, 195, 22);
+}
+
+/*============*/
+/* End Header */
+/*============*/
+
+
+/*==============*/
+/* Start footer */
+/*==============*/
+
+footer{
+    background-color: var(--footer-bg);
+    width: 100%;
+    min-height: 10px;
+}
+footer .footer-main-container{
+    background-color: transparent;
+    width: auto;
+    min-height: 300px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+}
+footer .image-col-container{
+    width: 40%;
+    height: auto;
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    padding: 20px 10px 20px 20px;
+}
+footer .image-col-container .logo{
+    width: 300px;
+    height: 100px;
+    background-color: transparent;
+    overflow: hidden;
+}
+footer .details-col-container{
+    width: 60%;
+    height: auto;
+    background-color: transparent;
+    display: flex;
+    justify-content: space-between;
+}
+footer .details-col{
+    width: auto;
+    margin: 40px 0px;
+    background-color: transparent;
+    border-left: 1px solid darkgray;
+    color: white;
+}
+footer .details-col:last-child{
+    width: auto;
+    margin: 40px 20px 40px 0px;
+    background-color: transparent;
+    border-left: 1px solid darkgray;
+    color: white;
+}
+footer .details-col .title{
+    margin: 0 10px 0 10px;
+    font-size: 1.0rem;
+    color: white;
+    text-transform: uppercase;
+}
+footer .details-col .details-bold{
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin: 0 0 0 10px;
+    padding-top: 10px;
+}
+footer .details-col .details{
+    background-color: transparent;
+    font-size: 0.8rem;
+    margin: 0px 10px 0 10px;
+    padding-top: 10px;
+    color: white;
+}
+footer .details-col .details a{
+    color: white;
+}
+
+footer .footer-copyright-container{
+    width: 95%;
+    border-top: 1px solid darkgray;
+    height: auto;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 1rem;
+    background-color: none;
+    position: static;
+    color: aliceblue;
+}
+
+/*============*/
+/* End footer */
+/*============*/
+
+

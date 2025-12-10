@@ -1,0 +1,100 @@
+/* ======================================= */
+/* PORTFOLIO PAGE SPECIFIC STYLES          */
+/* ======================================= */
+
+.case-study-grid-section {
+    padding: 80px 0;
+}
+
+.case-study-card {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 80px;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    background-color: var(--color-background-white);
+}
+
+/* Reverse layout for alternating design */
+.case-study-card.reverse-layout {
+    flex-direction: row-reverse;
+}
+
+.study-image {
+    flex: 1;
+    min-width: 40%;
+    height: 300px; /* Placeholder height */
+    background-color: var(--color-background-light);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-secondary);
+    font-style: italic;
+    overflow: hidden; /* Ensures any images stay within bounds */
+}
+
+.study-content {
+    flex: 1;
+    min-width: 60%;
+}
+
+.study-content h2 {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.study-type {
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 20px;
+}
+
+.study-details h3 {
+    font-size: 1.3rem;
+    color: var(--color-text-dark);
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.result-highlight {
+    font-size: 1.15rem;
+    color: #28a745; /* Green highlight for results/ROI */
+    font-weight: 600;
+    margin-top: 15px;
+    padding: 10px 0;
+    border-top: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 60px 0;
+}
+
+/* Media Queries for Mobile Responsiveness */
+@media (max-width: 992px) {
+    .case-study-card {
+        flex-direction: column;
+    }
+    .case-study-card.reverse-layout {
+        flex-direction: column; /* Stacks the same way on mobile */
+    }
+    .study-image {
+        min-width: 100%;
+        height: 250px;
+        order: -1; /* Puts the image on top for both layouts on mobile */
+    }
+    .study-content {
+        min-width: 100%;
+        margin-top: 20px;
+    }
+}

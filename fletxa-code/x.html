@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fletxa | Custom Digital Solutions That Automate Profit</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES & BASE STYLES --- */
+        :root {
+            --color-primary: #009933; /* Vibrant Green */
+            --color-secondary: #003366; /* Deep Corporate Blue */
+            --color-text-dark: #1f2937;
+            --color-text-light: #f9fafb;
+            --color-background-soft: #f9fafb;
+            --color-border: #e5e7eb;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6;
+            color: var(--color-text-dark); 
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background-soft); 
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px; 
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-secondary);
+            font-weight: 700;
+            letter-spacing: -0.025em; 
+        }
+
+        h1 { font-size: 4.5em; font-weight: 900; line-height: 1.1; }
+        h2 { font-size: 3em; margin-bottom: 20px; }
+        h3 { font-size: 2em; font-weight: 600; }
+
+        .text-center { text-align: center; }
+
+        /* BUTTONS */
+        .button {
+            display: inline-block;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            margin: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .primary-cta {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            border: 2px solid var(--color-primary);
+        }
+
+        .secondary-cta {
+            background-color: transparent;
+            color: var(--color-secondary);
+            border: 2px solid var(--color-secondary);
+        }
+
+        /* --- SECTION SPECIFICS --- */
+        /* 1. HERO SECTION */
+        .hero-section {
+            padding: 180px 0 160px; 
+            background: radial-gradient(circle at 10% 20%, #e6f7ff 0%, #ffffff 100%);
+            text-align: center;
+            /* Placeholder for background image/video */
+            background-image: url('YOUR_HIGH_RES_BACKGROUND_IMAGE_URL'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .tagline { font-size: 1.2em; color: var(--color-primary); font-weight: 600; margin-bottom: 15px; }
+        .sub-headline { font-size: 1.4em; max-width: 900px; margin: 30px auto 60px auto; font-weight: 300; color: #4b5563; }
+        
+        /* 2. TRUST BAR */
+        .trust-bar {
+            padding: 20px 0;
+            background-color: #ffffff;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #666;
+        }
+        .trust-bar span { color: var(--color-primary); font-weight: 700; margin-right: 15px; }
+
+        /* 3. PROBLEM/SOLUTION & 4. SERVICE SNAPSHOT */
+        .solution-grid {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .solution-card {
+            flex: 1;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            background-color: #ffffff;
+            border-left: 5px solid var(--color-secondary);
+        }
+
+        /* 5. CASE STUDY */
+        .case-study-block {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            padding: 80px 0;
+            background-color: #e6f7ff; /* Soft contrast background */
+        }
+        .case-study-content, .case-study-visual {
+            flex: 1;
+        }
+        .results-highlight {
+            font-size: 4em;
+            font-weight: 900;
+            color: var(--color-primary);
+            line-height: 1;
+            margin: 10px 0 30px;
+        }
+
+        /* 6. PROCESS */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #ffffff;
+            border: 1px solid var(--color-border);
+        }
+        .step-number {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        /* 7. TESTIMONIAL */
+        .testimonial-block {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            padding: 80px 0;
+            margin-top: 50px;
+            font-size: 1.4em;
+            font-style: italic;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+        .testimonial-author {
+            font-style: normal;
+            font-weight: 500;
+            margin-top: 20px;
+            color: var(--color-primary);
+        }
+
+        /* 8. FINAL CTA & FOOTER */
+        .final-cta-section {
+            padding: 100px 0;
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            text-align: center;
+        }
+        footer {
+            padding: 30px 0;
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <p class="tagline">Build Smarter. Grow Faster.</p>
+                <h1 data-animation="slide-in-left">Custom Digital Solutions That Automate Profit.</h1>
+                
+                <p class="sub-headline">We engineer bespoke web apps, CRMs, and high-performance e-commerce platforms to eliminate manual work and accelerate market growth.</p>
+                
+                <div class="hero-actions">
+                    <a href="contact.html" class="button primary-cta">🚀 Start Your Project Discovery Call</a>
+                    <a href="portfolio.html" class="button secondary-cta">View Case Studies</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-bar">
+            <div class="container">
+                <p><span>Featured In: [Logo Placeholder] | Trusted By: [Logo Placeholder] | Certified:</span> **98% Client Automation Success Rate**</p>
+                </div>
+        </section>
+
+        <section class="core-advantage-section container">
+            <h2 class="text-center">Why Fletxa Outperforms Generic Software</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h3>We Stop...</h3>
+                    <p>The confusion of too many generic, incompatible apps and messy workflows.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>We Build...</h3>
+                    <p>A single, custom system tailored only to your workflow and business logic.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>The Result:</h3>
+                    <p>Your team gains **30% more time** and operates with flawless, predictable efficiency.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="service-snapshot container">
+            <h2 class="text-center">What We Do: Your Digital Growth Engine</h2>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h3>Custom Web Applications</h3>
+                    <p>The only app built to your exact business logic. Eliminate manual tasks instantly.</p>
+                    <a href="/custom-apps" class="secondary-cta button">Explore Solutions &rarr;</a>
+                </div>
+                <div class="solution-card">
+                    <h3>High-Performance E-commerce</h3>
+                    <p>Websites built for profit, optimized to increase sales and convert visitors instantly.</p>
+                    <a href="/ecommerce" class="secondary-cta button">Boost Revenue &rarr;</a>
+                </div>
+                <div class="solution-card">
+                    <h3>Digital Strategy & Consulting</h3>
+                    <p>Plan your success first. Define the blueprint to avoid risk and guarantee results.</p>
+                    <a href="/strategy" class="secondary-cta button">Define Strategy &rarr;</a>
+                </div>
+            </div>
+            </section>
+
+        <section class="case-study-block container">
+            <div class="case-study-visual">
+                </div>
+            <div class="case-study-content">
+                <p class="tagline">Featured Case Study</p>
+                <h2>Automating Inventory for Peak Season Success.</h2>
+                <p>We replaced five incompatible systems for a major retailer with one centralized custom inventory application.</p>
+                <p class="results-highlight">95%</p>
+                <p>Reduction in manual processing time during peak sales periods.</p>
+                <a href="portfolio.html" class="primary-cta button">Read the Full Case Study &rarr;</a>
+            </div>
+        </section>
+
+        <section class="process-section container">
+            <h2 class="text-center">A Predictable Process for Peace of Mind</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Discovery & Strategy</h3>
+                    <p>We analyze your workflow and define the exact digital blueprint needed.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Agile Development</h3>
+                    <p>We rapidly build your custom solution with continuous testing and transparency.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Launch & Support</h3>
+                    <p>We ensure a flawless deployment and provide ongoing maintenance and support.</p>
+                </div>
+            </div>
+            </section>
+        
+        <section class="testimonial-block container text-center">
+            <p>"The single best investment we made this year. The custom CRM Fletxa built saved us dozens of hours a week and immediately paid for itself."</p>
+            <p class="testimonial-author">— Sarah J., Director of Operations, TechCorp Inc.</p>
+        </section>
+
+    </main>
+    
+    <section class="final-cta-section">
+        <div class="container">
+            <h2>Ready to transform effort into profit?</h2>
+            <p>Your bespoke digital solution starts here. Let's discuss your biggest bottleneck.</p>
+            <a href="contact.html" class="button primary-cta large">Schedule Your Free Strategy Session</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fletxa. Build Smarter. Grow Faster. | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms</a></p>
+        </div>
+    </footer>
+
+    </body>
+</html>

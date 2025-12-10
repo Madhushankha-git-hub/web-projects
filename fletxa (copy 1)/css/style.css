@@ -1,0 +1,293 @@
+/* Base Reset and Global Styles */
+:root {
+    --color-primary: #007bff; /* Blue for primary accents */
+    --color-secondary: #6c757d; /* Grey for subtle elements */
+    --color-text-dark: #343a40;
+    --color-text-light: #f8f9fa;
+    --color-background-light: #f8f9fa; /* Light grey for sections */
+    --color-background-white: #ffffff;
+    --font-heading: 'Arial', sans-serif;
+    --font-body: 'Helvetica', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background-white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-text-dark);
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+p {
+    margin-bottom: 1em;
+}
+
+section {
+    padding: 80px 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* --- Utility Classes --- */
+.bg-light {
+    background-color: var(--color-background-light);
+}
+
+.bg-dark {
+    background-color: var(--color-text-dark);
+    color: var(--color-text-light);
+}
+.bg-dark h2, .bg-dark h3 {
+    color: var(--color-text-light);
+}
+
+/* --- Buttons --- */
+.button {
+    display: inline-block;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.primary-cta {
+    background-color: var(--color-primary);
+    color: var(--color-background-white);
+}
+
+.primary-cta:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+.secondary-cta {
+    background-color: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    margin-left: 15px;
+}
+
+.secondary-cta:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background-white);
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+    background-color: var(--color-background-white);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-background-light);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--color-primary);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    padding: 8px 15px;
+    transition: color 0.3s;
+}
+
+.main-nav li a:hover {
+    color: var(--color-primary);
+}
+
+.main-nav .nav-cta {
+    background-color: var(--color-primary);
+    color: var(--color-background-white);
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+/* --- 1. HERO SECTION --- */
+.hero-section {
+    padding: 100px 0;
+    background-color: var(--color-background-light);
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.hero-section .tagline {
+    font-weight: 600;
+    color: var(--color-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-section .sub-headline {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+/* --- 2. PAIN POINTS & SOLUTIONS --- */
+.solution-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.solution-card {
+    flex: 1;
+    padding: 25px;
+    background-color: var(--color-background-white);
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.solution-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+/* --- 3. CORE SERVICES SNAPSHOT --- */
+.service-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-block {
+    flex: 1;
+    padding: 30px;
+    background-color: var(--color-background-white);
+    border-left: 5px solid var(--color-primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.service-block a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- 4. HOW WE WORK (Your Process) --- */
+.process-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: center;
+}
+
+.step {
+    flex: 1;
+    padding: 20px;
+}
+
+.step .step-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* --- 5. FINAL CALL TO ACTION --- */
+.final-cta-section {
+    padding: 60px 0;
+}
+
+.final-cta-section .large {
+    font-size: 1.2rem;
+    padding: 15px 35px;
+    margin-top: 20px;
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: var(--color-text-dark);
+    color: var(--color-background-light);
+    padding: 30px 0;
+    font-size: 0.9rem;
+}
+
+.main-footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links a {
+    color: var(--color-background-light);
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+}
+
+/* --- Media Queries for basic responsiveness --- */
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+    }
+    .main-nav ul {
+        margin-top: 15px;
+    }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    
+    .solution-grid, .service-grid, .process-steps {
+        flex-direction: column;
+    }
+    
+    .main-footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-links {
+        margin-top: 15px;
+    }
+}

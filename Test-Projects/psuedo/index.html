@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<body>
+<style>
+.box{
+	width: 100px;
+	height: 100px;
+	background: green;
+	border-radius: 5px;
+	overflow: hidden;
+	position: relative;
+}
+.box::before{
+	content: "";
+	position: absolute;
+	width: 100px;
+	height: 5px;
+	background: red;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.4s ease;
+}
+.box:hover::before{
+	transform: scaleX(1);
+}	
+
+</style>
+<div class="box">
+	hello	
+</div>
+<iframe class="video-fullsize" id="video-player" src="https://fengshuiwin.com/?v=t708yqUqA" title="Video Player" allow="accelerometer; autoplay; clipboard-write;" allowfullscreen="">
+</iframe>
+</body>
+</html>

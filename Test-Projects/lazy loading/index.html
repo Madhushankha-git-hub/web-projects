@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Lazy Load</title>
+    <style>
+        /* CSS to ensure images are initially off-screen */
+        .spacer { height: 100vh; background-color: #eee; }
+        img { display: block; width: 300px; height: 200px; margin: 20px auto; }
+    </style>
+</head>
+<body>
+
+    <div class="spacer">Scroll Down</div>
+
+    <img class="lazy" data-src="https://picsum.photos/300/200?random=a" alt="Image A">
+    <img class="lazy" data-src="https://picsum.photos/300/200?random=b" alt="Image B">
+
+    <div class="spacer">More Scroll Space</div>
+    
+    <img class="lazy" data-src="https://picsum.photos/300/200?random=c" alt="Image C">
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Select all images marked for lazy loading
+            const lazyImages = document.querySelectorAll('.lazy');
+
+            // 2. Define the observer's callback function
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        const actualSrc = img.getAttribute('data-src');
+
+                        // Load the image and update the console
+                        if (actualSrc) {
+                            img.src = actualSrc;
+                            console.log(`Loaded: ${actualSrc}`);
+                        }
+                        
+                        // Stop observing this image
+                        observer.unobserve(img);
+                    }
+                });
+            };
+
+            // 3. Create and configure the observer
+            const imageObserver = new IntersectionObserver(observerCallback);
+
+            // 4. Start watching all the images
+            lazyImages.forEach(img => {
+                imageObserver.observe(img);
+            });
+        });
+    </script>
+</body>
+</html>

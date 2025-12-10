@@ -1,0 +1,134 @@
+/* --- CONTACT PAGE SPECIFIC STYLES --- */
+
+/* Booking Section */
+.booking-section {
+    padding: 20px 0;
+}
+.booking-section h2 {
+    margin-bottom: 40px;
+}
+.booking-content-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+.booking-details {
+    flex: 1;
+    padding-top: 20px;
+}
+.booking-details .lead-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+.booking-details ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+.booking-details ul li {
+    padding: 8px 0;
+    font-size: 1.1rem;
+    border-bottom: 1px dotted var(--color-background-light);
+}
+
+.calendar-embed-placeholder {
+    flex: 1;
+    /*height: 600px; /* Placeholder size for the embedded calendar */
+    min-width: 40%;
+    padding-bottom: 0%;
+    position: relative;
+    background-color: none;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-style: italic;
+    color: var(--color-secondary);
+    overflow: hidden;
+    /* CHANGE THIS: Remove fixed height and use padding-bottom for aspect ratio */
+    /* height: 600px; */ 
+     /* Needed for the embed */
+     /* Sets height as a percentage of the width (creates aspect ratio) */
+    /* Remove center aligning text properties as the iframe will replace the text */
+    
+}
+
+/* Form Section */
+.form-section {
+    padding: 20px 0;
+}
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--color-background-white);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.form-group {
+    flex: 1 1 calc(50% - 10px); /* Two columns layout */
+}
+.form-group.full-width {
+    flex: 1 1 100%;
+}
+.contact-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #f9f9f9;
+}
+.contact-form textarea {
+    resize: vertical;
+}
+.contact-form button {
+    margin-top: 10px;
+    width: auto;
+    cursor: pointer;
+}
+
+/* Direct Contact Section */
+.direct-contact-section {
+    padding: 60px 0;
+}
+.contact-detail {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+.contact-detail strong {
+    color: var(--color-primary);
+}
+.text-link {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* Media Queries */
+@media (max-width: 992px) {
+    .booking-content-grid {
+        flex-direction: column;
+    }
+    .calendar-embed-placeholder {
+        width: 100%;
+    }
+}
+@media (max-width: 576px) {
+    .form-group {
+        flex: 1 1 100%; /* Single column layout for forms on small screens */
+    }
+    .contact-form {
+        padding: 20px;
+    }
+}
